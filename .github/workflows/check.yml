@@ -1,0 +1,24 @@
+name: Catalog tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      matrix:
+        python: ['3.11', '3.13', '3.14']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -B -m unittest discover -s tests -v
+      - run: python -B scripts/package.py dist
+      - name: Run the packaged client without network access to a feed
+        run: |
+          demo=plugins/catalog/skills/website-api-discovery/references/demo
+          python dist/catalog-*.pyz "$demo/recipe.json" --input "$demo/page1.json" --input "$demo/page2.json" --screen "$demo/screen.json" --out sample
+          python -c "import json; r=json.load(open('sample/report.json')); assert r['status']=='matched' and len(r['items']) == 3"
