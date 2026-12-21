@@ -43,6 +43,12 @@ class CatalogChecks(unittest.TestCase):
             code = catalog.main([str(RECIPE), *map(str, extra)])
         return code, output.getvalue(), error.getvalue()
 
+    def test_plugin_has_standalone_license(self):
+        plugin = SKILL.parents[1]
+        manifest = json.loads((plugin / ".claude-plugin/plugin.json").read_bytes())
+        self.assertEqual(manifest["license"], "MIT")
+        self.assertEqual((plugin / "LICENSE").read_bytes(), (SKILL / "LICENSE").read_bytes())
+
     def test_offline_demo(self):
         got = catalog.compare(self.spec, FILES, screen=self.screen)
         self.assertEqual(got["status"], "matched")

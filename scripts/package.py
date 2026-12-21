@@ -35,7 +35,7 @@ def build(dest):
     assert src["LICENSE"] == (ROOT / "LICENSE").read_bytes()
     pack(dest / f"{NAME}-{VERSION}.zip", {NAME + "/" + n: data for n, data in src.items()})
     plugin = {f"skills/{NAME}/{n}": data for n, data in src.items()}
-    for path in (".claude-plugin/plugin.json", ".claude-plugin/icon.png", "README.md"):
+    for path in (".claude-plugin/plugin.json", ".claude-plugin/icon.png", "README.md", "LICENSE"):
         plugin[path] = (PLUGIN / path).read_bytes()
     pack(dest / f"catalog-check-{VERSION}.zip", plugin)
     pack(dest / f"catalog-{VERSION}.pyz", {"__main__.py": src["scripts/catalog.py"],

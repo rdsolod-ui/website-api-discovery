@@ -2,7 +2,7 @@
 
 # Website API Discovery
 
-[Русский](README.ru.md) · [Download v1.0.0](https://github.com/rdsolod-ui/website-api-discovery/releases/tag/v1.0.0) · [How it compares](docs/comparison.md) · [MIT](LICENSE)
+[Русский](README.ru.md) · [Download v1.0.1](https://github.com/rdsolod-ui/website-api-discovery/releases/tag/v1.0.1) · [How it compares](docs/comparison.md) · [MIT](LICENSE)
 
 **Check what customers see. Rerun the price check without an AI agent.**
 
@@ -21,10 +21,10 @@ For live discovery you need [Browser MCP](https://browsermcp.io/docs) with its e
 Paste this into Codex with the built-in Skill Installer.
 
 ```text
-$skill-installer install https://github.com/rdsolod-ui/website-api-discovery/tree/v1.0.0/plugins/catalog/skills/website-api-discovery
+$skill-installer install https://github.com/rdsolod-ui/website-api-discovery/tree/v1.0.1/plugins/catalog/skills/website-api-discovery
 ```
 
-Alternatively, unpack [the skill ZIP](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.0/website-api-discovery-1.0.0.zip) into `~/.agents/skills/`. The resulting file is `~/.agents/skills/website-api-discovery/SKILL.md`. Use one method and start a fresh session if needed.
+Alternatively, unpack [the skill ZIP](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.1/website-api-discovery-1.0.1.zip) into `~/.agents/skills/`. The resulting file is `~/.agents/skills/website-api-discovery/SKILL.md`. Use one method and start a fresh session if needed.
 
 ### Claude Code
 
@@ -34,6 +34,22 @@ Alternatively, unpack [the skill ZIP](https://github.com/rdsolod-ui/website-api-
 ```
 
 Invoke `/catalog-check:website-api-discovery`. For a standalone skill, unpack the same skill ZIP into `~/.claude/skills/` and invoke `/website-api-discovery` instead. Choose one installation method. See [Claude Code skills](https://code.claude.com/docs/en/skills).
+
+#### Without Git on Windows
+
+If Claude Code cannot find Git, download [the plugin ZIP](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.1/catalog-check-1.0.1.zip). In its download directory, start a session with the plugin.
+
+```sh
+claude --plugin-dir ./catalog-check-1.0.1.zip
+```
+
+For a persistent local install, download [the tagged source ZIP](https://github.com/rdsolod-ui/website-api-discovery/archive/refs/tags/v1.0.1.zip), extract it and rename its top-level folder to `catalog-source`. Run these commands from its parent directory. Keep the source folder in place.
+
+```sh
+claude plugin marketplace add ./catalog-source
+claude plugin install catalog-check@website-api-discovery
+claude plugin details catalog-check
+```
 
 ### Claude custom skills
 
@@ -69,10 +85,10 @@ Open `first-check/items.csv` or `first-check/report.json`. Expect three exact ma
 
 ## Repeat without an agent
 
-Download [the Python client](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.0/catalog-1.0.0.pyz) and check [SHA256SUMS](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.0/SHA256SUMS). Replace the example host and paths with your own reviewed source. The previous report must be a matched run of the same recipe.
+Download [the Python client](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.1/catalog-1.0.1.pyz) and check [SHA256SUMS](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.1/SHA256SUMS). Replace the example host and paths with your own reviewed source. The previous report must be a matched run of the same recipe.
 
 ```sh
-python catalog-1.0.0.pyz recipe.json --allow-host example.org --previous first-check/report.json --out next-check
+python catalog-1.0.1.pyz recipe.json --allow-host example.org --previous first-check/report.json --out next-check
 ```
 
 Without a fresh `--screen` file this reports a candidate and price changes. It cannot verify what users see today. The source can change its data, access rules or fields at any time.

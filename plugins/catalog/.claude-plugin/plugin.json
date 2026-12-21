@@ -1,9 +1,10 @@
 {
   "name": "catalog-check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find a public catalog feed with Browser MCP and check selected prices in Python.",
   "author": {
     "name": "rdsolod-ui"
   },
-  "repository": "https://github.com/rdsolod-ui/website-api-discovery"
+  "repository": "https://github.com/rdsolod-ui/website-api-discovery",
+  "license": "MIT"
 }

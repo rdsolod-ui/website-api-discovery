@@ -2,7 +2,7 @@
 
 # Website API Discovery
 
-[English](README.md) · [Скачать v1.0.0](https://github.com/rdsolod-ui/website-api-discovery/releases/tag/v1.0.0) · [Лицензия MIT](LICENSE)
+[English](README.md) · [Скачать v1.0.1](https://github.com/rdsolod-ui/website-api-discovery/releases/tag/v1.0.1) · [Лицензия MIT](LICENSE)
 
 **Сверьте прайс с витриной. Следующие выгрузки запускайте без нейросети.**
 
@@ -17,10 +17,10 @@
 **Codex.** Отправьте команду встроенному установщику.
 
 ```text
-$skill-installer install https://github.com/rdsolod-ui/website-api-discovery/tree/v1.0.0/plugins/catalog/skills/website-api-discovery
+$skill-installer install https://github.com/rdsolod-ui/website-api-discovery/tree/v1.0.1/plugins/catalog/skills/website-api-discovery
 ```
 
-Можно [скачать ZIP навыка](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.0/website-api-discovery-1.0.0.zip) и распаковать в `~/.agents/skills/`. Проверьте, что внутри папки `website-api-discovery` есть `SKILL.md`. Используйте один способ установки.
+Можно [скачать ZIP навыка](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.1/website-api-discovery-1.0.1.zip) и распаковать в `~/.agents/skills/`. Проверьте, что внутри папки `website-api-discovery` есть `SKILL.md`. Используйте один способ установки.
 
 **Claude Code.** Выполните две команды в чате.
 
@@ -30,6 +30,20 @@ $skill-installer install https://github.com/rdsolod-ui/website-api-discovery/tre
 ```
 
 Вызовите `/catalog-check:website-api-discovery`. Если нужен отдельный навык без плагина, распакуйте ZIP навыка в `~/.claude/skills/` и вызывайте `/website-api-discovery`.
+
+**Если Claude Code не видит Git на Windows.** Скачайте [ZIP плагина](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.1/catalog-check-1.0.1.zip) и запустите сеанс из папки загрузки.
+
+```sh
+claude --plugin-dir ./catalog-check-1.0.1.zip
+```
+
+Для постоянной установки без Git скачайте [исходный архив версии](https://github.com/rdsolod-ui/website-api-discovery/archive/refs/tags/v1.0.1.zip). Распакуйте его и назовите папку с исходниками `catalog-source`. В каталоге, где она лежит, выполните команды ниже. Сохраните папку после установки.
+
+```sh
+claude plugin marketplace add ./catalog-source
+claude plugin install catalog-check@website-api-discovery
+claude plugin details catalog-check
+```
 
 **Claude с загрузкой навыков.** В [поддерживаемом интерфейсе](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) используйте ZIP навыка. Загрузка архива сама по себе не подключает ваш Chrome. Для проверки сайта нужен доступ к инструменту Browser MCP.
 
@@ -54,10 +68,10 @@ python -B scripts/catalog.py references/demo/recipe.json --input references/demo
 
 ## Повторная выгрузка
 
-Скачайте [Python-клиент](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.0/catalog-1.0.0.pyz) и [контрольные суммы](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.0/SHA256SUMS). Замените домен в примере и используйте сохраненные настройки своего источника. Предыдущий отчет должен относиться к той же выборке и иметь статус совпадения.
+Скачайте [Python-клиент](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.1/catalog-1.0.1.pyz) и [контрольные суммы](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.1/SHA256SUMS). Замените домен в примере и используйте сохраненные настройки своего источника. Предыдущий отчет должен относиться к той же выборке и иметь статус совпадения.
 
 ```sh
-python catalog-1.0.0.pyz recipe.json --allow-host example.org --previous first-check/report.json --out next-check
+python catalog-1.0.1.pyz recipe.json --allow-host example.org --previous first-check/report.json --out next-check
 ```
 
 Для нового сравнения с витриной добавьте `--screen screen.json` с независимо собранными ценами. Если витрина явно показывает целые единицы, после строгой проверки можно отдельно проверить `--display-decimals 0`. Не переносите суммы из прайса в контрольную выборку.
