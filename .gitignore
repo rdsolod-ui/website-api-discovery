@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.har
+*.env*
+*.log
+*.pem
+*.xlsx
+*.zip
+*.csv
+.venv/
+dist/
+runs/
+private/
+node_modules/

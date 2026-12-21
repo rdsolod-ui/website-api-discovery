@@ -1,0 +1,16 @@
+{
+  "name": "website-api-discovery",
+  "owner": {
+    "name": "rdsolod-ui"
+  },
+  "metadata": {
+    "description": "Read-only product feed checks for public websites."
+  },
+  "plugins": [
+    {
+      "name": "catalog-check",
+      "source": "./plugins/catalog",
+      "description": "Check a public price feed against visible prices with Browser MCP."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "host": "example.org",
+  "paths": [
+    "/public/products?page=1",
+    "/public/products?page=2"
+  ],
+  "format": "json",
+  "rows": [
+    "items"
+  ],
+  "id": "sku",
+  "price": "price",
+  "ids": [
+    "A-10",
+    "B-20",
+    "C-30"
+  ],
+  "currency": "USD",
+  "unit": "piece"
+}
