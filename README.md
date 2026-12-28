@@ -2,7 +2,7 @@
 
 # Website API Discovery
 
-[Русский](README.ru.md) · [Download v1.0.1](https://github.com/rdsolod-ui/website-api-discovery/releases/tag/v1.0.1) · [How it compares](docs/comparison.md) · [MIT](LICENSE)
+[Русский](README.ru.md) · [Download v1.1.0](https://github.com/rdsolod-ui/website-api-discovery/releases/tag/v1.1.0) · [How it compares](docs/comparison.md) · [MIT](LICENSE)
 
 **Check what customers see. Rerun the price check without an AI agent.**
 
@@ -11,6 +11,19 @@ Give Codex or Claude Code a public storefront and a shortlist of products. The s
 The client reads anonymous JSON feeds and published CSV or Excel price lists. It has no login option, generates no site-specific executable code and needs no model for repeat reads. It saves prices only for the product codes you selected.
 
 > **A real check caught a rounding issue.** Of 20 product variants, 16 matched exactly. Four web prices showed whole units while the spreadsheet retained fractions. The first run stopped. A second comparison with an explicit rounding rule explained all four, preserving the source amounts. [Field test and limits](docs/comparison.md#field-test)
+
+## Monitor price changes
+
+**Which products actually changed price?** Compare two dated lists with the same model, unit, tax and quantity. A missing model puts the comparison on hold. A source outage leaves its last good observation intact. Screen-only findings stay preliminary.
+
+Try the synthetic example from a source checkout. It reports one increase (+10%), one decrease (−5%) and one unchanged price. Choose a new output file on each run.
+
+~~~sh
+cd plugins/catalog/skills/website-api-discovery
+python scripts/history.py references/demo/before.json references/demo/after.json --out changes.json
+~~~
+
+For visible tables and dynamic calculators, the skill also includes optional Node.js 20+ helpers. The host supplies the Browser MCP adapter and reviewed selectors. The calculator helper applies an option once and waits for a matching result. A failed read can be retried once after identity checks. Screen checks still need the browser. The standalone Python zipapp reads feeds only. [Examples, limits and recovery](plugins/catalog/skills/website-api-discovery/references/monitoring.md)
 
 ## Install
 
@@ -21,10 +34,10 @@ For live discovery you need [Browser MCP](https://browsermcp.io/docs) with its e
 Paste this into Codex with the built-in Skill Installer.
 
 ```text
-$skill-installer install https://github.com/rdsolod-ui/website-api-discovery/tree/v1.0.1/plugins/catalog/skills/website-api-discovery
+$skill-installer install https://github.com/rdsolod-ui/website-api-discovery/tree/v1.1.0/plugins/catalog/skills/website-api-discovery
 ```
 
-Alternatively, unpack [the skill ZIP](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.1/website-api-discovery-1.0.1.zip) into `~/.agents/skills/`. The resulting file is `~/.agents/skills/website-api-discovery/SKILL.md`. Use one method and start a fresh session if needed.
+Alternatively, unpack [the skill ZIP](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.1.0/website-api-discovery-1.1.0.zip) into `~/.agents/skills/`. The resulting file is `~/.agents/skills/website-api-discovery/SKILL.md`. Use one method and start a fresh session if needed.
 
 ### Claude Code
 
@@ -37,13 +50,13 @@ Invoke `/catalog-check:website-api-discovery`. For a standalone skill, unpack th
 
 #### Without Git on Windows
 
-If Claude Code cannot find Git, download [the plugin ZIP](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.1/catalog-check-1.0.1.zip). In its download directory, start a session with the plugin.
+If Claude Code cannot find Git, download [the plugin ZIP](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.1.0/catalog-check-1.1.0.zip). In its download directory, start a session with the plugin.
 
 ```sh
-claude --plugin-dir ./catalog-check-1.0.1.zip
+claude --plugin-dir ./catalog-check-1.1.0.zip
 ```
 
-For a persistent local install, download [the tagged source ZIP](https://github.com/rdsolod-ui/website-api-discovery/archive/refs/tags/v1.0.1.zip), extract it and rename its top-level folder to `catalog-source`. Run these commands from its parent directory. Keep the source folder in place.
+For a persistent local install, download [the tagged source ZIP](https://github.com/rdsolod-ui/website-api-discovery/archive/refs/tags/v1.1.0.zip), extract it and rename its top-level folder to `catalog-source`. Run these commands from its parent directory. Keep the source folder in place.
 
 ```sh
 claude plugin marketplace add ./catalog-source
@@ -85,10 +98,10 @@ Open `first-check/items.csv` or `first-check/report.json`. Expect three exact ma
 
 ## Repeat without an agent
 
-Download [the Python client](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.1/catalog-1.0.1.pyz) and check [SHA256SUMS](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.0.1/SHA256SUMS). Replace the example host and paths with your own reviewed source. The previous report must be a matched run of the same recipe.
+Download [the Python client](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.1.0/catalog-1.1.0.pyz) and check [SHA256SUMS](https://github.com/rdsolod-ui/website-api-discovery/releases/download/v1.1.0/SHA256SUMS). Replace the example host and paths with your own reviewed source. The previous report must be a matched run of the same recipe.
 
 ```sh
-python catalog-1.0.1.pyz recipe.json --allow-host example.org --previous first-check/report.json --out next-check
+python catalog-1.1.0.pyz recipe.json --allow-host example.org --previous first-check/report.json --out next-check
 ```
 
 Without a fresh `--screen` file this reports a candidate and price changes. It cannot verify what users see today. The source can change its data, access rules or fields at any time.
@@ -103,6 +116,7 @@ The browser and your AI provider still handle discovery under their own settings
 
 ```sh
 python -B -m unittest discover -s tests -v
+node --test tests/watch.test.cjs
 python -B scripts/package.py dist
 ```
 

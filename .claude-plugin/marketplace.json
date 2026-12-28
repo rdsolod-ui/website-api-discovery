@@ -10,7 +10,7 @@
     {
       "name": "catalog-check",
       "source": "./plugins/catalog",
-      "description": "Check a public price feed against visible prices with Browser MCP."
+      "description": "Compare public feeds, visible tables and calculator prices with Browser MCP."
     }
   ]
 }

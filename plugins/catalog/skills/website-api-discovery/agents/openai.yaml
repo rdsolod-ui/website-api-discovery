@@ -1,4 +1,4 @@
 interface:
   display_name: "Website API Discovery"
-  short_description: "Compare a public feed with the catalog people see"
+  short_description: "Check public prices, calculators and price changes"
   default_prompt: "Use $website-api-discovery to check this public catalog against its published feed and build a repeatable read-only client."

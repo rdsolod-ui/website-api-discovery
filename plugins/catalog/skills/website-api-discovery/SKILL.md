@@ -1,6 +1,6 @@
 ---
 name: website-api-discovery
-description: Find a permitted public JSON price feed or official CSV/XLSX catalog with Browser MCP, build a repeatable read-only Python client, and compare selected product IDs and prices with the storefront. Use for competitor price checks, catalog exports and price monitoring. Excludes private APIs, logged-in data, personal data and site mutations.
+description: Find a permitted public JSON price feed or official CSV/XLSX catalog with Browser MCP, build a repeatable read-only Python client, and compare selected product IDs and prices with the storefront. Use for competitor price checks, catalog exports and price monitoring, including visible price tables and local product calculators. Excludes private APIs, logged-in data, personal data and site mutations.
 ---
 
 # Website API Discovery
@@ -20,6 +20,12 @@ Deliver a reviewed data-only recipe, a reproducible command and a scoped compari
 - Run `scripts/catalog.py` with Python 3.11+ and the reviewed recipe. Start offline when files exist. Confirm the host outside the recipe for a live read. Inspect each target path and page limit before any live request. No additional runtime packages are required.
 - A mismatch stops the export. If the screen visibly rounds, report the exact discrepancy first. Optionally rerun on the same input with explicit half-up precision. Retain original prices and disclose all rounded rows. Never increase tolerance to manufacture a match.
 - Save to a **new** output directory. Keep the last matched run intact. A candidate without independent screen evidence is unverified. If another format or authentication is required, report the limitation and the official export route, if known. Do not generate or execute site-provided code.
+
+## Monitor a selection
+
+Read the [monitoring guide](references/monitoring.md) for tables, calculators, browser failures or price history. Use the optional Node.js helpers with reviewed Browser MCP controls only. Check table headers, selected model, quantity, options, unit, tax and total. Never submit a form. Give screen-only observations a separate preliminary series.
+
+Use Python `scripts/history.py` for a local comparison by source. Keep a dated record outside the skill. Preserve each last good observation on failure or selection drift. Report skipped sources separately. Retry one timed-out read only after verifying the same connection, profile, owned background tab and expected page. Stop on lost identity or access restrictions. Never repeat an action.
 
 ## Report
 

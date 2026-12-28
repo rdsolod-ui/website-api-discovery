@@ -1,7 +1,7 @@
 {
   "name": "catalog-check",
-  "version": "1.0.1",
-  "description": "Find a public catalog feed with Browser MCP and check selected prices in Python.",
+  "version": "1.1.0",
+  "description": "Check public price lists, visible tables and local calculators. Compare selected prices over time.",
   "author": {
     "name": "rdsolod-ui"
   },

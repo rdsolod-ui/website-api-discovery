@@ -4,12 +4,20 @@ For a buyer, the important question is often whether a particular product still 
 
 | Tool | Strongest fit | What happens on repeat reads | What to check |
 | --- | --- | --- | --- |
-| **Website API Discovery 1.0.0** | Fixed product codes and an allowed JSON, CSV or XLSX source | A reviewed recipe drives the same Python client. No AI, browser session or service key is needed for the read. | The control must come independently from the storefront. The client cannot decide whether a tax basis or variant is comparable. |
+| **Website API Discovery 1.1.0** | Fixed product codes, published lists and visible price controls | Feed reads and local comparisons use Python offline or over allowed HTTPS. Visible controls need Browser MCP and site-specific adapters. | The control must come independently from the storefront. The client cannot decide whether a tax basis or variant is comparable. |
 | [Reverse API Engineer 0.17.0](https://github.com/kalil0321/reverse-api-engineer/releases/tag/v0.17.0) | Generating site-specific clients in multiple languages, including workflows with browser sessions | Generated clients can also run independently. Their behavior depends on the code produced. | Review execution privileges, captured data and generated files before running or sharing. |
 | [Firecrawl JSON mode](https://docs.firecrawl.dev/features/llm-extract) | Turning rendered pages into structured data guided by a schema or prompt | Extraction runs through the configured service. [Self-hosting is available](https://github.com/firecrawl/firecrawl). | A valid schema does not establish agreement with a separate price list. Check deployment, privacy and cost requirements. |
 | [Scrapy](https://docs.scrapy.org/en/latest/topics/selectors.html) | Custom crawlers and HTML extraction with CSS or XPath | A developer owns selectors, scheduling and [item pipelines](https://docs.scrapy.org/en/latest/topics/item-pipeline.html). | You can implement the same checks in a pipeline. Prefer this route for broader crawling or highly custom rules. |
 
 This comparison concerns documented workflows, as reviewed on 2026-12-21. No cross-tool speed, price, accuracy or security benchmark was conducted.
+
+## When a price comes from a calculator
+
+A generated client can be useful for broader tasks. [Reverse API Engineer](https://github.com/kalil0321/reverse-api-engineer) focuses on that workflow. [Firecrawl](https://docs.firecrawl.dev/features/llm-extract) supports structured extraction. [Scrapy pipelines](https://docs.scrapy.org/en/latest/topics/item-pipeline.html) let developers define their own validation.
+
+For fixed selections, version 1.1.0 includes [tested monitoring helpers](../plugins/catalog/skills/website-api-discovery/references/monitoring.md). They preserve column positions, poll for the requested model after one action and withhold a price comparison when IDs drift. The user supplies the control mapping and decides whether two offers have equivalent terms. A published list can supply independent evidence. A lone screen reading remains preliminary.
+
+In a December 28 field check, a private adapter read a visible table and three calculator settings. Separately, 14 configurations were checked with and without a finishing charge against a published list. The totals agreed for all 28 cases. Matching prices within one supplier do not establish that another supplier uses the same components. The examples below use no supplier identifiers.
 
 ## Design decisions you can inspect
 

@@ -12,7 +12,8 @@ SKILL = PLUGIN / "skills" / NAME
 VERSION = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_bytes())["version"]
 SKILL_FILES = [
     "SKILL.md", "agents/openai.yaml", "LICENSE", "references/guide.md",
-    "scripts/catalog.py", "scripts/sources.py",
+    "scripts/catalog.py", "scripts/sources.py", "scripts/watch.cjs", "scripts/history.py",
+    "references/monitoring.md", "references/demo/before.json", "references/demo/after.json",
     *["references/demo/" + name + ".json" for name in ("recipe", "screen", "page1", "page2")],
 ]
 

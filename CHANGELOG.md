@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — 2026-12-28
+
+- Compare dated local observations with decimal arithmetic and explicit evidence levels. Report changed selections for review.
+- Read visible table rows, poll for the selected calculator result, and isolate local failures after a host identity check. Node.js helpers are optional.
+- Include synthetic fixtures, offline tests and guidance for Codex and Claude Code. The feed-only Python zipapp remains compatible.
+
 ## 1.0.1 — 2026-12-21
 
 - Ship the MIT license at the Claude plugin root and declare it in the plugin manifest. Standalone directory validation can identify the license even outside a Git checkout.

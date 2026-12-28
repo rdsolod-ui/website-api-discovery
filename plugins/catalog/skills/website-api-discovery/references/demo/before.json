@@ -1,0 +1,22 @@
+{
+  "at": "2026-02-01T08:00:00+00:00",
+  "source": "example.org",
+  "currency": "USD",
+  "unit": "piece",
+  "basis": "qty 10 | standard finish | tax included",
+  "evidence": "screen",
+  "items": [
+    {
+      "id": "A",
+      "price": "100"
+    },
+    {
+      "id": "B",
+      "price": "20"
+    },
+    {
+      "id": "C",
+      "price": "5.00"
+    }
+  ]
+}
